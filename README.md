@@ -2,18 +2,28 @@
 
 Windows-11-Programm, das den **Zustand des Laptop-Akkus selbst berechnet und überwacht** – inklusive Belastungstest mit CPU- und GPU-Volllast, Erkennung plötzlicher Ladestand-Sprünge (z. B. „50 % → 0 %“) und fester Ladegrenze für Dell-Laptops.
 
-Kein Installer, keine .exe: Das Programm ist ein PowerShell-Skript mit eingebettetem C#-Code (WinForms), das beim Start kompiliert wird. Es läuft deshalb auch auf Rechnern, auf denen unsignierte Programme blockiert werden (z. B. Smart App Control).
+Scharfe Darstellung auch bei Windows-Skalierung (125 %, 150 %). Kein Installer, keine .exe: Das Programm ist ein PowerShell-Skript mit eingebettetem C#-Code (WinForms), das beim Start kompiliert wird. Es läuft deshalb auch auf Rechnern, auf denen unsignierte Programme blockiert werden (z. B. Smart App Control).
 
 ## Funktionen
 
-| Registerkarte | Inhalt |
+Moderne Oberfläche mit Seitenleiste, Gesundheits-Ring und Kacheln – hell, dunkel oder automatisch wie Windows. Tastenkürzel: Strg+1 … Strg+7 wechseln die Seite, F5 aktualisiert.
+
+| Seite | Inhalt |
 |---|---|
-| **Zustand** | Gesundheit in % (volle Kapazität ÷ Werkskapazität), Verschleiß, Bewertung, Laufzeit bei Ø-Verbrauch, persönliche Tipps, Google-Suche nach dem passenden Ersatzakku (Typnummer wird automatisch erkannt) |
-| **Live & Messung** | Spannung, Strom, Leistung, Diagramm. Eigene Kapazitätsmessung per Energiezählung, Innenwiderstand aus Lastwechseln |
+| **Übersicht** | Kacheln für Gesundheit, Kapazität, Ladestand (inkl. realistischem Wert aus der Spannung) und sichere Restlaufzeit; Akku-Details, persönliche Tipps, Google-Suche nach dem passenden Ersatzakku (Typnummer wird automatisch erkannt) |
+| **Laden** | Ladeleistung, Zeit bis 80 % / 100 %, Ladekurve, Vergleich verschiedener Netzteile/Kabel, Warnung „Netzteil reicht nicht“, wenn der Akku trotz Netzteil entladen wird |
+| **Info-Karten** | Jede Kachel hat ein ⓘ: Ein Klick öffnet eine Karte mit „Was bedeutet das?“, dem Optimalwert und dem eigenen aktuellen Wert |
+| **Abschalt-Warnung** | Kennt das Tool aus den Belastungstests die Abschaltgrenze (vorsichtigster Wert der letzten 3 Tests), warnt es im Akkubetrieb 5 % vorher per Benachrichtigung. Bei wenig Last wird die Grenze entsprechend tiefer angesetzt; Tray-Symbol und Ring werden rot |
+| **Live & Messung** | Spannung, Strom, Leistung, Zellspannung, Diagramm. Eigene Kapazitätsmessung per Energiezählung, Innenwiderstand aus Lastwechseln, die größten Stromfresser (Programme mit der meisten Prozessorlast) |
 | **Belastungstest** | Volllast auf CPU, Intel-Grafik und NVIDIA-GPU (WebGL in Edge). Misst Spannungseinbruch, Innenwiderstand, ob die %-Anzeige stimmt und **bei wie viel % der Akku unter Last abschalten würde**. Sicherheitsabbruch unter 3,30 V/Zelle |
 | **Sprünge & Abschaltungen** | Findet plötzliche Ladestand-Sprünge im Windows-Akkubericht, live und nach Notabschaltungen (Ereignisanzeige Kernel-Power 41 / 6008). Warnt bei zu niedriger Zellspannung: „Absturzgefahr – jetzt speichern!“ |
 | **Verlauf & Prognose** | Kapazitätsverlauf mit Trendlinie und Prognose (wann 40 % / 30 % Gesundheit erreicht werden) |
-| **Einstellungen** | Infobereich-Symbol mit Ladestand, Autostart, Lade-Erinnerungen (z. B. bei 80 % abstecken), feste Ladegrenze im **Dell-BIOS** |
+| **Akkubericht** | Knopf „Bericht speichern“: Kacheln mit den wichtigsten Werten, Verlaufsdiagramm, Sprünge, Belastungstests und eigene Messungen in einer HTML-Datei – z. B. für Händler, Werkstatt oder Garantiefall |
+| **Einstellungen** | Design (hell/dunkel/wie Windows), Infobereich-Symbol mit Ladestand, Autostart, Lade-Erinnerungen (z. B. bei 80 % abstecken), feste Ladegrenze im **Dell-BIOS**, Kalibrier-Assistent |
+
+**Infobereich:** Linksklick öffnet das Fenster, Rechtsklick zeigt Ladestand/Gesundheit und springt direkt zu Laden, Belastungstest oder Sprüngen. Der Tooltip zeigt Restlaufzeit bzw. Zeit bis 80 %. Ein zweiter Programmstart holt das laufende Fenster nach vorne.
+
+Das Fenster merkt sich Position, Größe und zuletzt geöffnete Seite. Im Hintergrund wird nur gemessen, nicht gezeichnet (ca. 0,3 % CPU-Last). Unerwartete Fehler landen in `fehler.log` statt in einem Absturzdialog.
 
 ## Voraussetzungen
 
@@ -44,7 +54,7 @@ Ohne Fenster im Infobereich starten: Parameter `-Minimiert` anhängen (so nutzt 
 | `gpulast.html` | WebGL2-Shader für die GPU-Last im Belastungstest |
 | `Akku-Tool starten.cmd` | Start per Doppelklick |
 
-Messwerte und Einstellungen werden lokal unter `%LOCALAPPDATA%\AkkuTool` gespeichert. Es werden keine Daten ins Internet gesendet (Ausnahme: die Google-Suche, wenn du sie anklickst).
+Messwerte und Einstellungen werden lokal unter `%LOCALAPPDATA%\AkkuTool` gespeichert. Dort liegt im Ordner `cache` auch das kompilierte Programm – so startet das Tool in ca. 0,3 s; nach einer Änderung an `AkkuTool.cs` wird automatisch neu kompiliert. Es werden keine Daten ins Internet gesendet (Ausnahme: die Google-Suche, wenn du sie anklickst).
 
 ## Datenquellen
 
