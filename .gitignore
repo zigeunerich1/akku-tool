@@ -1,0 +1,5 @@
+# persoenliche Verknuepfungen (enthalten lokale Pfade)
+*.lnk
+# lokale Einstellungen / Messdaten, falls hier abgelegt
+einstellungen.txt
+*.csv
