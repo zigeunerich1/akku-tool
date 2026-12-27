@@ -2,6 +2,10 @@
 
 Windows-11-Programm, das den **Zustand des Laptop-Akkus selbst berechnet und überwacht** – inklusive Belastungstest mit CPU- und GPU-Volllast, Erkennung plötzlicher Ladestand-Sprünge (z. B. „50 % → 0 %“) und fester Ladegrenze für Dell-Laptops.
 
+## ⬇️ Download
+
+**[Akku-Tool.zip herunterladen](https://github.com/zigeunerich1/akku-tool/releases/latest/download/Akku-Tool.zip)** – ein Klick, dann entpacken und **`Akku-Tool starten.cmd`** doppelklicken.
+
 Scharfe Darstellung auch bei Windows-Skalierung (125 %, 150 %). Kein Installer, keine .exe: Das Programm ist ein PowerShell-Skript mit eingebettetem C#-Code (WinForms), das beim Start kompiliert wird. Es läuft deshalb auch auf Rechnern, auf denen unsignierte Programme blockiert werden (z. B. Smart App Control).
 
 ## Funktionen
@@ -33,8 +37,11 @@ Das Fenster merkt sich Position, Größe und zuletzt geöffnete Seite. Im Hinter
 
 ## Starten
 
-1. Repository herunterladen (grüner Knopf **Code → Download ZIP**) und entpacken.
+1. **[Akku-Tool.zip herunterladen](https://github.com/zigeunerich1/akku-tool/releases/latest/download/Akku-Tool.zip)** und entpacken (Rechtsklick → *Alle extrahieren*).
 2. Doppelklick auf **`Akku-Tool starten.cmd`**.
+3. Falls Windows „Der Computer wurde durch Windows geschützt“ meldet: *Weitere Informationen* → *Trotzdem ausführen*. Das Skript gibt danach die übrigen Dateien selbst frei.
+
+Der erste Start dauert ein paar Sekunden (der C#-Code wird einmal kompiliert), danach startet es in unter einer Sekunde.
 
 Alternativ in PowerShell:
 
